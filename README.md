@@ -11,20 +11,20 @@
 ### فهرست کامل کشورها
 
 ```text
-https://dari-community.github.io/country-codes-api/api/v1/countries.json
+https://dari-community.github.io/Country-Codes-API/api/v1/countries.json
 ```
 
 ### نسخه فشرده
 
 ```text
-https://dari-community.github.io/country-codes-api/api/v1/countries.min.json
+https://dari-community.github.io/Country-Codes-API/api/v1/countries.min.json
 ```
 
 ## نمونه استفاده با JavaScript
 
 ```js
 const API_URL =
-  "https://dari-community.github.io/country-codes-api/api/v1/countries.json";
+  "https://dari-community.github.io/Country-Codes-API/api/v1/countries.json";
 
 const response = await fetch(API_URL);
 
@@ -42,9 +42,7 @@ console.log(countries);
 برای نمونه، افغانستان را با کد ISO دوحرفی پیدا می‌کنیم:
 
 ```js
-const afghanistan = countries.find(
-  (country) => country.iso2 === "AF"
-);
+const afghanistan = countries.find((country) => country.iso2 === "AF");
 
 console.log(afghanistan.name.fa); // افغانستان
 console.log(afghanistan.name.en); // Afghanistan
@@ -76,19 +74,19 @@ console.log(afghanistan.callingCode); // +93
 
 ## توضیح فیلدها
 
-| فیلد | توضیح |
-| --- | --- |
-| `id` | شناسه کوچک‌شده بر اساس کد ISO دوحرفی |
-| `name.fa` | نام کشور به دری |
-| `name.en` | نام کشور به انگلیسی |
-| `name.ps` | نام کشور به پشتو |
-| `iso2` | کد ISO دوحرفی |
-| `iso3` | کد ISO سه‌حرفی |
-| `numeric` | کد عددی ISO؛ به شکل رشته برای حفظ صفرهای آغازین |
-| `callingCode` | کد تماس بین‌المللی؛ مانند `+93` |
-| `region` | منطقه جغرافیایی |
-| `subregion` | زیرمنطقه جغرافیایی |
-| `flag` | پرچم کشور به شکل Emoji |
+| فیلد          | توضیح                                           |
+| ------------- | ----------------------------------------------- |
+| `id`          | شناسه کوچک‌شده بر اساس کد ISO دوحرفی            |
+| `name.fa`     | نام کشور به دری                                 |
+| `name.en`     | نام کشور به انگلیسی                             |
+| `name.ps`     | نام کشور به پشتو                                |
+| `iso2`        | کد ISO دوحرفی                                   |
+| `iso3`        | کد ISO سه‌حرفی                                  |
+| `numeric`     | کد عددی ISO؛ به شکل رشته برای حفظ صفرهای آغازین |
+| `callingCode` | کد تماس بین‌المللی؛ مانند `+93`                 |
+| `region`      | منطقه جغرافیایی                                 |
+| `subregion`   | زیرمنطقه جغرافیایی                              |
+| `flag`        | پرچم کشور به شکل Emoji                          |
 
 ## منابع و مراجع رسمی
 
@@ -118,4 +116,3 @@ console.log(afghanistan.callingCode); // +93
 ## درباره پروژه
 
 ساخته‌شده برای جامعه دری‌زبان توسط [Dari Community](https://dari-community.github.io/).
-
