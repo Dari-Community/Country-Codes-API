@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f6">
+  <meta name="description" content="API عمومی و رایگان کد کشورهای جهان با نام دری، انگلیسی و پشتو.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Country Codes API — Dari Community</title>
+  <style>
+    :root{
+      color-scheme:light;
+      --bg:#f7f8f6;--surface:#fff;--ink:#202722;--muted:#737b74;
+      --line:#e7ebe6;--green:#285b45;--green-soft:#edf4ef;
+      --code:#19231d;--code-text:#e6eee8;--radius:14px;
+      --shadow:0 8px 30px rgba(28,43,33,.045)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family: "Vazirmatn", sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible,button:focus-visible{outline:3px solid #9bbca7;outline-offset:3px}
+    .container{width:min(100% - 40px,900px);margin-inline:auto}
+    .nav{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;direction:ltr}
+    .mark{width:30px;height:30px;border-radius:9px;background:var(--green);color:#fff;display:grid;place-items:center;font:700 13px Arial}
+    .nav-link{font-size:12px;color:var(--muted)}
+    .hero{padding:72px 0 52px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font:700 11px Arial,sans-serif;letter-spacing:1.5px;direction:ltr}
+    .dot{width:6px;height:6px;border-radius:50%;background:#5a9a70}
+    h1{font-size:clamp(30px,5.6vw,48px);line-height:1.35;letter-spacing:-1.2px;margin:17px 0 12px;font-weight:800}
+    .intro{max-width:620px;color:var(--muted);font-size:15px;margin:0}
+    .hero-meta{display:flex;align-items:center;gap:10px;margin-top:23px;flex-wrap:wrap}
+    .version{direction:ltr;font:12px Arial,sans-serif;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+    .meta-note{font-size:12px;color:var(--muted)}
+    main{padding-bottom:70px}
+    .section{margin-top:24px}
+    .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:11px}
+    h2{font-size:16px;margin:0;font-weight:750}
+    .section-sub{font-size:11px;color:var(--muted)}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+    .endpoint{display:flex;align-items:center;gap:12px;direction:ltr;background:var(--code);color:var(--code-text);border-radius:9px;padding:13px 14px;min-width:0}
+    .method{font:700 10px Arial,sans-serif;color:#a9d3b5;letter-spacing:.5px;flex:none}
+    .url{font:12px/1.6 Consolas,monospace;overflow-wrap:anywhere;min-width:0;flex:1}
+    .copy{border:1px solid #405147;background:#29372f;color:#fff;border-radius:6px;padding:7px 10px;font:11px Tahoma,sans-serif;cursor:pointer;flex:none}
+    .copy:hover{background:#35473c}
+    .links{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--green)}
+    .links a:hover{text-decoration:underline}
+    .codebox{background:var(--code);color:var(--code-text);border-radius:9px;padding:16px;overflow:auto;direction:ltr;text-align:left;font:12px/1.85 Consolas,monospace;white-space:pre}
+    .hint{font-size:12px;color:var(--muted);margin:11px 0 0}
+    .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    .field{border:1px solid var(--line);border-radius:9px;padding:12px;background:#fff;min-width:0}
+    .field code{display:block;font:12px Consolas,monospace;direction:ltr;text-align:left;color:var(--green);margin-bottom:4px}
+    .field span{display:block;color:var(--muted);font-size:11px}
+    .note{border:1px solid #e0e9e1;background:var(--green-soft);border-radius:10px;padding:14px 16px;font-size:12px;color:#43594a}
+    footer{border-top:1px solid var(--line);padding:20px 0 30px;color:var(--muted);font-size:11px}
+    .footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .footer-inner a{color:var(--green)}
+    @media(max-width:640px){
+      .container{width:min(100% - 30px,900px)}
+      .nav{height:58px}
+      .hero{padding:48px 0 30px}
+      h1{font-size:32px;letter-spacing:-.7px}
+      .intro{font-size:13px}
+      .card{padding:15px}
+      .endpoint{align-items:flex-start;flex-wrap:wrap;gap:8px}
+      .url{flex-basis:calc(100% - 55px);font-size:11px}
+      .copy{margin-right:auto}
+      .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .section{margin-top:20px}
+      .section-sub{display:none}
+    }
+    @media(max-width:360px){.fields{grid-template-columns:1fr}.nav-link{font-size:11px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav" aria-label="ناوبری اصلی">
+      <a class="brand" href="https://dari-community.github.io/">
+        <span>DARI COMMUNITY</span>
+        <span class="mark">DC</span>
+      </a>
+      <a class="nav-link" href="https://github.com/Dari-Community/country-codes-api">مشاهده در گیت‌هاب ↗</a>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow"><span class="dot"></span> PUBLIC API · V1</div>
+      <h1>کد کشورهای جهان</h1>
+      <p class="intro">یک API عمومی و رایگان برای دریافت نام کشورها به دری، انگلیسی و پشتو، همراه با کدهای استاندارد و شماره تماس بین‌المللی.</p>
+      <div class="hero-meta">
+        <span class="version">v0.1.0</span>
+        <span class="meta-note">رایگان · بدون کلید API · قابل استفاده مستقیم</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="section-head">
+          <h2>دریافت اطلاعات</h2>
+          <span class="section-sub">GET · JSON</span>
+        </div>
+        <div class="card">
+          <div class="endpoint">
+            <span class="method">GET</span>
+            <span class="url" id="api-url">https://dari-community.github.io/country-codes-api/api/v1/countries.json</span>
+            <button class="copy" type="button" data-copy="api-url">کاپی لینک</button>
+          </div>
+          <div class="links">
+            <a href="./api/v1/countries.json">نمایش JSON</a>
+            <a href="./api/v1/countries.min.json">نسخه فشرده</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>روش استفاده</h2><span class="section-sub">JAVASCRIPT FETCH</span></div>
+        <div class="card">
+          <pre class="codebox"><code>const url = "https://dari-community.github.io/country-codes-api/api/v1/countries.json";
+
+const response = await fetch(url);
+const data = await response.json();
+
+console.log(data.countries);</code></pre>
+          <p class="hint">آدرس بالا را مستقیماً در پروژه خود استفاده کنید؛ نیازی به دانلود یا نصب چیزی نیست.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>ساختار اطلاعات</h2><span class="section-sub">COUNTRY OBJECT</span></div>
+        <div class="fields">
+          <div class="field"><code>name.fa</code><span>نام به دری</span></div>
+          <div class="field"><code>name.en</code><span>نام به انگلیسی</span></div>
+          <div class="field"><code>name.ps</code><span>نوم په پښتو</span></div>
+          <div class="field"><code>iso2 / iso3</code><span>کدهای ISO کشور</span></div>
+          <div class="field"><code>numeric</code><span>کد عددی ISO</span></div>
+          <div class="field"><code>callingCode</code><span>کد تماس بین‌المللی</span></div>
+          <div class="field"><code>region</code><span>منطقه جغرافیایی</span></div>
+          <div class="field"><code>subregion</code><span>زیرمنطقه</span></div>
+          <div class="field"><code>flag</code><span>پرچم کشور</span></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>یادداشت</h2></div>
+        <div class="note">این API یک دیتاست ایستا است و اطلاعات آن به‌صورت زنده به‌روزرسانی نمی‌شود. کد تماس ممکن است میان چند کشور مشترک باشد؛ برای اعتبارسنجی شماره تلفن از آن به‌تنهایی استفاده نکنید.</div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <span>ساخته‌شده برای جامعه دری‌زبان</span>
+        <a href="https://dari-community.github.io/">Dari Community</a>
+      </div>
+    </footer>
+  </div>
+  <script>
+    document.querySelectorAll("[data-copy]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const target = document.getElementById(button.dataset.copy);
+        try {
+          await navigator.clipboard.writeText(target.textContent.trim());
+          button.textContent = "کاپی شد";
+          setTimeout(() => button.textContent = "کاپی لینک", 1400);
+        } catch {
+          button.textContent = "کاپی نشد";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
